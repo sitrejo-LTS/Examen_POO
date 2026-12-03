@@ -1,5 +1,6 @@
 package dev.xrhozt.examen_poo;
 
+import dev.xrhozt.examen_poo.controller.MainController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -10,10 +11,12 @@ import java.io.IOException;
 public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("/dev/xrhozt/examen_poo/views/hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
-        stage.setScene(scene);
+        Navegador.setStage(stage);
+        stage.setMinHeight(600);
+        stage.setMinWidth(800);
+
+        MainController controlador = Navegador.navegar("main-view.fxml", "Control de Examenes");
+
         stage.show();
     }
 }
