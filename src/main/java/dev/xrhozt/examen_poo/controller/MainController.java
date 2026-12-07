@@ -1,23 +1,22 @@
 package dev.xrhozt.examen_poo.controller;
 
-import dev.xrhozt.examen_poo.dao.EquipoDAO;
+import dev.xrhozt.examen_poo.dao.MaestroDAO;
 import dev.xrhozt.examen_poo.dao.PersistenciaException;
 import dev.xrhozt.examen_poo.model.Aventurero;
 import dev.xrhozt.examen_poo.model.MaestroGremio;
+import dev.xrhozt.examen_poo.model.ValidacionException;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 public class MainController {
 
-    private final EquipoDAO dao = null;
+    private final MaestroDAO dao = null;
     @FXML private Label mensajeLabel;
     @FXML private Label lblTotalAventureros;
     @FXML private Label lblSumaRecompensas;
@@ -93,6 +92,25 @@ public class MainController {
         }
         return true;
     }
+    /** Convierte el texto ingresado en un nivel de misión entre 1 y 100. */
+    private int leerNivelMision(String texto) throws ValidacionException {
+        String campo = "Nivel mínimo de la misión";
+        if (texto == null || texto.isBlank()) {
+            throw ValidacionException.campoVacio(campo);
+        }
+        int nivel;
+        try {
+            nivel = Integer.parseInt(texto.trim());
+        } catch (NumberFormatException e) {
+            throw ValidacionException.formatoInvalido(campo, "Ingrese solo números enteros, sin letras ni decimales.");
+        }
+        if (nivel < 1 || nivel > 100) {
+            throw ValidacionException.rangoInvalido(campo, 1, 100);
+        }
+        return nivel;
+    }
+
+
 
     }
 

@@ -1,0 +1,70 @@
+package dev.xrhozt.examen_poo.dao;
+
+import dev.xrhozt.examen_poo.conexion.ConexionBD;
+import dev.xrhozt.examen_poo.model.ValidacionException;
+import dev.xrhozt.examen_poo.model.MaestroGremio;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DBMaestroDAO implements MaestroDAO {
+
+    private static final String SQL_SELECT_TODOS =
+            "SELECT codigo, nombre, rango, anios_servicio FROM MAESTRO_GREMIO ORDER BY codigo";
+    private static final String SQL_INSERT =
+            "INSERT INTO MAESTRO_GREMIO (codigo, nombre, rango, anios_servicio) VALUES (?, ?, ?, ?)";
+    private static final String SQL_DELETE = "DELETE FROM MAESTRO_GREMIO WHERE codigo = ?";
+
+    @Override
+    public List<MaestroGremio> obtenerTodos() throws PersistenciaException {
+        List<MaestroGremio> maestros = new ArrayList<>();
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_SELECT_TODOS);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                maestros.add(new MaestroGremio(
+                        rs.getString("codigo"),
+                        rs.getString("nombre"),
+                        rs.getString("rango"),
+                        rs.getInt("anios_servicio")));
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo obtener los maestros: " + e.getMessage(), e);
+        } catch (ValidacionException e) {
+            throw new PersistenciaException("Hay datos inválidos en MAESTRO_GREMIO: " + e.getMessage(), e);
+        }
+        return maestros;
+    }
+
+    @Override
+    public void insertar(MaestroGremio maestro) throws PersistenciaException {
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_INSERT)) {
+            ps.setString(1, maestro.getCodigo());
+            ps.setString(2, maestro.getNombre());
+            ps.setString(3, maestro.getRango());
+            ps.setInt(4, maestro.getAniosServicio());
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo insertar el maestro: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public void eliminar(String codigo) throws PersistenciaException {
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(SQL_DELETE)) {
+            ps.setString(1, codigo);
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("No se pudo eliminar el maestro: no existe un "
+                        + "maestro con código " + codigo + ".");
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo eliminar el maestro: " + e.getMessage(), e);
+        }
+    }
+}

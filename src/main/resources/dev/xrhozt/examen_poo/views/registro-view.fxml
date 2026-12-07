@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" xmlns:fx="http://javafx.com/fxml" stylesheets="@../views/gremio.css"
+            fx:controller="dev.xrhozt.examen_poo.controller.RegistroController">
+    <content>
+        <VBox spacing="14.0">
+            <padding>
+                <Insets bottom="20.0" left="24.0" right="24.0" top="20.0"/>
+            </padding>
+
+            <Label fx:id="lblTitulo" styleClass="titulo-form" text="Registrar aventurero"/>
+
+            <!-- Datos comunes -->
+            <Label styleClass="seccion" text="Datos del aventurero"/>
+            <GridPane hgap="12.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120.0"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="130.0"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Código" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="DMG-AAAA-999" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Nombre" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtNombre" promptText="3 a 50 caracteres" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Tier" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbTier" maxWidth="Infinity" promptText="Seleccione" GridPane.rowIndex="1"
+                          GridPane.columnIndex="1"/>
+                <Label text="Años de experiencia" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtAnios" promptText="0 a 50" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Nivel" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNivel" promptText="1 a 100" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Estado" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                <Label text="Tipo de guerrero" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione el tipo" GridPane.rowIndex="3"
+                          GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+            </GridPane>
+
+            <!-- Datos propios: solo se habilita el bloque del tipo elegido (RF6) -->
+            <Label styleClass="seccion" text="Datos propios del tipo"/>
+            <HBox fx:id="boxCuerpo" spacing="12.0" alignment="CENTER_LEFT">
+                <Label minWidth="120.0" text="Calidad de armadura"/>
+                <ComboBox fx:id="cmbArmadura" prefWidth="200.0" promptText="Seleccione"/>
+            </HBox>
+            <HBox fx:id="boxDistancia" spacing="12.0" alignment="CENTER_LEFT">
+                <Label minWidth="120.0" text="Especialización"/>
+                <ComboBox fx:id="cmbEspecializacion" prefWidth="200.0" promptText="Seleccione"/>
+                <Label minWidth="130.0" text="Alcance (10 a 200 m)"/>
+                <TextField fx:id="txtAlcance" prefWidth="100.0" promptText="metros"/>
+            </HBox>
+
+            <!-- Maestro de gremio (entidad relacionada) -->
+            <Label styleClass="seccion" text="Maestro de gremio"/>
+            <HBox spacing="12.0" alignment="CENTER_LEFT">
+                <ComboBox fx:id="cmbMaestro" maxWidth="Infinity" promptText="Seleccione un maestro registrado"
+                          HBox.hgrow="ALWAYS"/>
+                <CheckBox fx:id="chkMaestroNuevo" text="Registrar un maestro nuevo"/>
+            </HBox>
+            <GridPane fx:id="gridMaestroNuevo" hgap="12.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120.0"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="130.0"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Código maestro" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigoMaestro" promptText="MST-999" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Nombre" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtNombreMaestro" promptText="3 a 50 caracteres" GridPane.rowIndex="0"
+                           GridPane.columnIndex="3"/>
+
+                <Label text="Rango" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbRango" maxWidth="Infinity" promptText="Seleccione" GridPane.rowIndex="1"
+                          GridPane.columnIndex="1"/>
+                <Label text="Años de servicio" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtAniosServicio" promptText="1 a 100" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+            </GridPane>
+
+            <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                <padding>
+                    <Insets top="6.0"/>
+                </padding>
+                <Button fx:id="btnCancelar" text="Volver" cancelButton="true" onAction="#onCancelar"/>
+                <Button fx:id="btnGuardar" styleClass="boton-principal" text="Guardar" defaultButton="true"
+                        onAction="#onGuardar"/>
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>
