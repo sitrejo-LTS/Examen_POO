@@ -8,34 +8,32 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml" stylesheets="@../views/gremio.css"
-            fx:controller="dev.xrhozt.examen_poo.controller.MainController">
+<BorderPane stylesheets="@../views/gremio.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.xrhozt.examen_poo.controller.MainController">
     <padding>
-        <Insets bottom="20.0" left="24.0" right="24.0" top="20.0"/>
+        <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
     </padding>
 
     <top>
         <VBox spacing="14.0">
             <padding>
-                <Insets bottom="14.0"/>
+                <Insets bottom="14.0" />
             </padding>
             <VBox spacing="2.0">
-                <Label styleClass="titulo" text="Gremio Dungeoneer"/>
-                <Label styleClass="subtitulo" text="Registro y administración de aventureros"/>
+                <Label styleClass="titulo" text="Gremio Dungeoneer" />
+                <Label styleClass="subtitulo" text="Registro y administración de aventureros" />
             </VBox>
 
             <!-- Indicadores permanentes (I4) -->
             <HBox spacing="16.0">
                 <VBox styleClass="indicador" HBox.hgrow="ALWAYS">
-                    <Label styleClass="indicador-titulo" text="AVENTUREROS REGISTRADOS"/>
-                    <Label fx:id="lblTotalAventureros" styleClass="indicador-valor" text="0"/>
+                    <Label styleClass="indicador-titulo" text="AVENTUREROS REGISTRADOS" />
+                    <Label id="registradosLabel" fx:id="lblTotalAventureros" styleClass="indicador-valor" text="0" />
                 </VBox>
                 <VBox styleClass="indicador" HBox.hgrow="ALWAYS">
-                    <Label styleClass="indicador-titulo" text="SUMA TOTAL DE RECOMPENSAS"/>
-                    <Label fx:id="lblSumaRecompensas" styleClass="indicador-valor" text="0 monedas de oro"/>
+                    <Label styleClass="indicador-titulo" text="SUMA TOTAL DE RECOMPENSAS" />
+                    <Label id="totalLabel" fx:id="lblSumaRecompensas" styleClass="indicador-valor" text="0 monedas de oro" />
                 </VBox>
             </HBox>
         </VBox>
@@ -43,36 +41,35 @@
 
     <center>
         <VBox spacing="10.0">
-            <TextField fx:id="txtBuscar"
-                       promptText="Buscar por código de aventurero o por código/nombre del maestro..."/>
+            <TextField fx:id="txtBuscar" promptText="Buscar por código de aventurero o por código/nombre del maestro..." />
             <TableView fx:id="tblAventureros" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="120.0"/>
-                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="150.0"/>
-                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="160.0"/>
-                    <TableColumn fx:id="colTier" text="Tier" prefWidth="50.0"/>
-                    <TableColumn fx:id="colNivel" text="Nivel" prefWidth="55.0"/>
-                    <TableColumn fx:id="colMaestro" text="Maestro de gremio" prefWidth="180.0"/>
-                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="95.0"/>
-                    <TableColumn fx:id="colRecompensa" text="Recompensa" prefWidth="110.0"/>
+                    <TableColumn fx:id="colCodigo" prefWidth="120.0" text="Código" />
+                    <TableColumn fx:id="colNombre" prefWidth="150.0" text="Nombre" />
+                    <TableColumn fx:id="colTipo" prefWidth="160.0" text="Tipo" />
+                    <TableColumn fx:id="colTier" prefWidth="50.0" text="Tier" />
+                    <TableColumn fx:id="colNivel" prefWidth="55.0" text="Nivel" />
+                    <TableColumn fx:id="colMaestro" prefWidth="180.0" text="Maestro de gremio" />
+                    <TableColumn fx:id="colEstado" prefWidth="95.0" text="Estado" />
+                    <TableColumn fx:id="colRecompensa" prefWidth="110.0" text="Recompensa" />
                 </columns>
                 <columnResizePolicy>
-                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                 </columnResizePolicy>
             </TableView>
         </VBox>
     </center>
 
     <bottom>
-        <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
             <padding>
-                <Insets top="14.0"/>
+                <Insets top="14.0" />
             </padding>
-            <Button text="Evaluar misión" ></Button>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Button styleClass="boton-principal" text="Registrar aventurero"></Button>
-            <Button text="Editar" ></Button>
-            <Button styleClass="boton-peligro" text="Eliminar" ></Button>
+            <Button id="evaluarButton" fx:id="evaluarButton" onAction="#onEvaluar" text="Evaluar misión" />
+         <Label id="mensajeLabel" prefHeight="33.0" prefWidth="459.0" styleClass="indicador" text="Mensaje" visible="false" HBox.hgrow="ALWAYS" />
+            <Button id="registrarButton" fx:id="registrarButton" onAction="#onRegistrar" styleClass="boton-principal" text="Registrar aventurero" />
+            <Button id="editarButton" fx:id="editarButton" onAction="#onEditar" text="Editar" />
+            <Button id="eliminarButton" fx:id="eliminarButton" onAction="#onEliminar" styleClass="boton-peligro" text="Eliminar" />
         </HBox>
     </bottom>
 
