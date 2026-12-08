@@ -12,7 +12,7 @@ public class AventureroMapper {
     private AventureroMapper() {};
 
     public static Aventurero mapear(ResultSet rs) throws SQLException, ValidacionException {
-        String tipo = rs.getString("tipo");
+        String tipo = rs.getString("nombre_tipo");
         String codigo = rs.getString("codigo");
         String nombre  = rs.getString("nombre");
         String tier = rs.getString("tier");
@@ -36,7 +36,7 @@ public class AventureroMapper {
                 break;
             }
             default:
-            {throw new SQLException("Datos ingresados no validos");}
+            {throw new ValidacionException("Datos ingresados no validos");}
         }
             return aventurero;
         }
