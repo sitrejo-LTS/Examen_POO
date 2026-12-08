@@ -1,5 +1,6 @@
 package dev.xrhozt.examen_poo.controller;
 
+import dev.xrhozt.examen_poo.Navegador;
 import dev.xrhozt.examen_poo.dao.MaestroDAO;
 import dev.xrhozt.examen_poo.dao.PersistenciaException;
 import dev.xrhozt.examen_poo.model.Aventurero;
@@ -57,41 +58,27 @@ public class MainController {
     @FXML
     private void onEvaluar(){}
     @FXML
-    private void onRegistrar(){}
+    private void onRegistrar(){
+        MainController principal = Navegador.navegar("registro-view.fxml", "Registrar aventurero");
+    }
     @FXML
     private void onEditar(){}
     @FXML
     private void onEliminar(){}
 
-    private void mostrarError(String mensaje) {
-        mostrarMensaje(mensaje, "#fbeeee", "#e0a3a3", "#8a1f1f");
-    }
 
-    private void mostrarMensaje(String mensaje, String fondo, String borde, String texto) {
-        mensajeLabel.setStyle("-fx-padding: 8 10 8 10; -fx-background-color: " + fondo
-                + "; -fx-border-color: " + borde + "; -fx-text-fill: " + texto + ";");
-        mensajeLabel.setText(mensaje);
-    }
+
+
     private void cargarTabla() {
-        if (!hayDao()) {
-            tblAventurero.getItems().clear();
-            return;
-        }
         try {
             tblAventurero.setItems(FXCollections.observableArrayList());
         } catch (PersistenciaException e) {
             tblAventurero.getItems().clear();
-            mostrarError("Error al leer la información: " + e.getMessage());
+
         }
     }
 
-    private boolean hayDao() {
-        if (dao == null) {
-            mostrarError("Aún no hay una implementación de CarreteraDAO asignada en MainController.");
-            return false;
-        }
-        return true;
-    }
+
     /** Convierte el texto ingresado en un nivel de misión entre 1 y 100. */
     private int leerNivelMision(String texto) throws ValidacionException {
         String campo = "Nivel mínimo de la misión";

@@ -19,6 +19,10 @@ public class DBMaestroDAO implements MaestroDAO {
             "INSERT INTO MAESTRO_GREMIO (codigo, nombre, rango, anios_servicio) VALUES (?, ?, ?, ?)";
     private static final String SQL_DELETE = "DELETE FROM MAESTRO_GREMIO WHERE codigo = ?";
 
+    private static final String ORACLE_SELECT_POR_CODIGO = "SELECT codigo, nombre, rango, anios_servicio FROM " +
+            "MAESTRO_GREMIO WHERE codigo = ? ";
+
+
     @Override
     public List<MaestroGremio> obtenerTodos() throws PersistenciaException {
         List<MaestroGremio> maestros = new ArrayList<>();
@@ -67,4 +71,24 @@ public class DBMaestroDAO implements MaestroDAO {
             throw new PersistenciaException("No se pudo eliminar el maestro: " + e.getMessage(), e);
         }
     }
+    @Override
+    public MaestroGremio buscarPorCodigo(String codigo) throws PersistenciaException{
+       try (Connection conexion = ConexionBD.getConnection();
+       PreparedStatement ps = conexion.prepareStatement(ORACLE_SELECT_POR_CODIGO)){
+           ps.setString(1, codigo);
+           try(ResultSet rs = ps.executeQuery()) {
+               if (rs.next()) {
+                   return new MaestroGremio(
+                           rs.getString("codigo"),
+                           rs.getString("nombre"),
+                           rs.getString("rango"),
+                           rs.getInt("anios_servicio"));
+               }
+           }}catch (SQLException e){
+               throw new PersistenciaException("No se puede buscar codigo " + codigo + ": " + e.getMessage() );
+           } catch ( ValidacionException e){
+               throw new PersistenciaException("Hay datos invalidos en la busqueda" + e.getMessage(), e);
+           }
+       return null;
+           }
 }
