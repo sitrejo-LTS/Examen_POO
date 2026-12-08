@@ -13,9 +13,11 @@ public class AventureroRepository {
 
     private final MaestroDAO maestroDAO = new DBMaestroDAO();
     private final AventureroDAO aventureroDAO = new DBAventureroDAO();
+    private List<Aventurero> cargados = new ArrayList<>();
 
     public List<Aventurero> listarAventureros() throws PersistenciaException{
-        return aventureroDAO.obtenerTodos();
+        cargados = aventureroDAO.obtenerTodos();
+        return new ArrayList<>(cargados);
     }
 
     public List<MaestroGremio> listarMaestros() throws PersistenciaException{
@@ -70,15 +72,25 @@ public class AventureroRepository {
     }
     public void eliminar(){}
 
-    public List<Aventurero> obtenerConsulta( List<Aventurero> completa,String consulta){
-        if (completa == null){
-            return new ArrayList<>();}
+    public int obtenerTotalAventureros(){
+        return cargados.size();
+    }
+    public int obtenerSumaRecompenza(){
+        int suma = 0;
+        for (Aventurero porPagar: cargados){
+            suma += porPagar.calcularRecompensaBase();
+        }
+        return suma;
+    }
+
+
+    public List<Aventurero> obtenerConsulta(String consulta){
         if (consulta == null || consulta.trim().isEmpty()){
-            return new ArrayList<>(completa);
+            return new ArrayList<>(cargados);
         }
         String consultaFormateada = consulta.trim().toLowerCase();
         List<Aventurero> cumplen = new ArrayList<>();
-        for (Aventurero revisado: completa) {
+        for (Aventurero revisado: cargados) {
             boolean esCodigoAventurero = revisado.getCodigo() != null && revisado.getCodigo().toLowerCase().contains(consultaFormateada);
             boolean esNombreAventurero = revisado.getNombre() != null && revisado.getNombre().toLowerCase().contains(consultaFormateada);
             boolean esNombreMaestro = revisado.getMaestro() != null && revisado.getMaestro().getNombre()

@@ -16,6 +16,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
+import java.util.List;
+
 
 public class MainController {
 
@@ -50,7 +52,9 @@ public class MainController {
         colMaestro.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getMaestro()));
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado()));
         colRecompensa.setCellValueFactory( c -> new SimpleObjectProperty<>(c.getValue().calcularRecompensaBase()));
-        cargarTabla();
+
+        //lisener para la buqueda activa
+        txtBuscar.textProperty().addListener((obs, anterior, nuevoTexto) -> filtrar(nuevoTexto));
 
 
     }
@@ -75,7 +79,10 @@ public class MainController {
     }
 
     private void filtrar(String texto){
-
+        if (repo == null){
+            return;
+        }
+        tblAventureros.setItems(FXCollections.observableArrayList(repo.obtenerConsulta(texto)));
     }
     private void cargarTabla() {
         if (repo == null){
@@ -83,8 +90,8 @@ public class MainController {
         }
         try {
             tblAventureros.setItems(FXCollections.observableArrayList(repo.listarAventureros()));
-            mostrarTotalAventureros();
-            mostrarTotalRecompensa();
+            lblTotalAventureros.setText(String.valueOf(repo.obtenerTotalAventureros()));
+            lblSumaRecompensas.setText(String.valueOf(repo.obtenerSumaRecompenza()));
         } catch (PersistenciaException e) {
             tblAventureros.getItems().clear();
             lblTotalAventureros.setText("0");
@@ -92,17 +99,6 @@ public class MainController {
         //hay que ver donde mostramos este error en la vista pricipal
         }
     }
-    public void mostrarTotalAventureros(){
-        lblTotalAventureros.setText(String.valueOf(tblAventureros.getItems().size()));
-    }
-
-    public void mostrarTotalRecompensa(){
-        int suma = 0;
-        for (Aventurero aventurero: tblAventureros.getItems())
-            suma += aventurero.calcularRecompensaBase();
-        lblSumaRecompensas.setText(String.valueOf(suma));
-    };
-
     /** Convierte el texto ingresado en un nivel de misión entre 1 y 100. */
     private int leerNivelMision(String texto) throws ValidacionException {
         String campo = "Nivel mínimo de la misión";
