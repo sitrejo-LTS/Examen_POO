@@ -8,6 +8,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane stylesheets="@../views/gremio.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.xrhozt.examen_poo.controller.MainController">
@@ -66,7 +67,7 @@
                 <Insets top="14.0" />
             </padding>
             <Button id="evaluarButton" fx:id="evaluarButton" onAction="#onEvaluar" text="Evaluar misión" />
-         <Label id="mensajeLabel" prefHeight="33.0" prefWidth="459.0" styleClass="indicador" text="Mensaje" visible="false" HBox.hgrow="ALWAYS" />
+         <Region prefHeight="33.0" prefWidth="459.0" HBox.hgrow="ALWAYS" />
             <Button id="registrarButton" fx:id="registrarButton" onAction="#onRegistrar" styleClass="boton-principal" text="Registrar aventurero" />
             <Button id="editarButton" fx:id="editarButton" onAction="#onEditar" text="Editar" />
             <Button id="eliminarButton" fx:id="eliminarButton" onAction="#onEliminar" styleClass="boton-peligro" text="Eliminar" />
