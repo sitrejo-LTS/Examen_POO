@@ -14,9 +14,13 @@ import java.util.List;
 public class DBAventureroDAO implements AventureroDAO {
     private static final String ORACLE_AVENTURERO_SELECT_TODOS =
             "SELECT * FROM AVENTURERO ORDER BY codigo";
+    private static final String ORACLE_AVENTURERO_SELECT_CODIGO = " SELECT codigo, nombre, tier, anios_experiencia, nivel, estado, nombre_tipo, cod_maestro, " +
+            "calidad_armadura, especializacion, alcance_metros FROM AVENTURERO WHERE codigo = ?";
+private static final String ORACLE_AVENTURERO_SELECT_NOMBRE = " SELECT codigo, nombre, tier, anios_experiencia, nivel, estado, nombre_tipo, cod_maestro, " +
+            "calidad_armadura, especializacion, alcance_metros FROM AVENTURERO WHERE nombre = ?";
     private static final String ORACLE_AVENTURERO_INSERT =
             "INSERT INTO AVENTURERO (codigo, nombre, tier, anios_experiencia, nivel, estado, nombre_tipo, cod_maestro, " +
-                    "calidad_armadura, especializacion, alcance_metros) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+                    "calidad_armadura, especializacion, alcance_metros) VALUES (?, ?, ?, ?, ?, ?, ?, ?,?,?,?)";
     private static  final String ORACLE_AVENTURERO_UPDATE= "UPDATE AVENTURERO SET nombre = ?, tier = ?, anios_experiencia = ?," +
             " nivel = ?, estado = ?, nombre_tipo = ?, cod_maestro = ?, calidad_armadura = ?, especializacion = ?, alcance_metros = ?" +
             "WHERE codigo = ?";
@@ -69,4 +73,41 @@ public class DBAventureroDAO implements AventureroDAO {
                     "existe un aventurero con codigo " + aventurero.getCodigo() + ".");}
         }catch (SQLException e){
         throw new PersistenciaException("No se pudo actualizar la tabla" + e.getMessage(), e );}}
+
+    @Override
+    public Aventurero buscarPorNombre(String nombre) throws PersistenciaException {
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(ORACLE_AVENTURERO_SELECT_NOMBRE)){
+            ps.setString(2, nombre);
+            try(ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return GeneralMapper.mapearAventurero(rs);
+                }
+            }}catch (SQLException e){
+            throw new PersistenciaException("No se puede buscar nombre " + nombre + ": " + e.getMessage(), e );
+        } catch ( ValidacionException e){
+            throw new PersistenciaException("Hay datos invalidos en la busqueda " + e.getMessage(), e);
+        }
+        return null;
+    }
+
+
+    @Override
+    public Aventurero buscarPorCodigo(String codigo) throws PersistenciaException {
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(ORACLE_AVENTURERO_SELECT_CODIGO)){
+            ps.setString(1, codigo);
+            try(ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return GeneralMapper.mapearAventurero(rs);
+                }
+            }}catch (SQLException e){
+            throw new PersistenciaException("No se puede buscar nombre " + codigo + ": " + e.getMessage(), e );
+        } catch ( ValidacionException e){
+            throw new PersistenciaException("Hay datos invalidos en la busqueda " + e.getMessage(), e);
+        }
+        return null;
+    }
+
+
 }

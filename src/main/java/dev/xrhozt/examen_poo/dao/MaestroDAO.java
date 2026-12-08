@@ -10,6 +10,8 @@ public interface MaestroDAO {
 
     MaestroGremio buscarPorCodigo(String codigo) throws PersistenciaException;
 
+    MaestroGremio buscarPorNombre(String codigo) throws PersistenciaException;
+
     void insertar(MaestroGremio maestro) throws PersistenciaException;
 
     void eliminar(String codigo) throws PersistenciaException;

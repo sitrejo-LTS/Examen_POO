@@ -1,11 +1,11 @@
 package dev.xrhozt.examen_poo.controller;
 
 import dev.xrhozt.examen_poo.Navegador;
-import dev.xrhozt.examen_poo.dao.MaestroDAO;
 import dev.xrhozt.examen_poo.dao.PersistenciaException;
 import dev.xrhozt.examen_poo.model.Aventurero;
 import dev.xrhozt.examen_poo.model.MaestroGremio;
 import dev.xrhozt.examen_poo.model.ValidacionException;
+import dev.xrhozt.examen_poo.repository.AventureroRepository;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -15,10 +15,12 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+
+
 public class MainController {
 
+    private AventureroRepository repo;
 
-    @FXML private Label mensajeLabel;
     @FXML private Label lblTotalAventureros;
     @FXML private Label lblSumaRecompensas;
     @FXML private TextField txtBuscar;
@@ -28,7 +30,7 @@ public class MainController {
     @FXML private Button eliminarButton;
 
     //Tabla Vista principal
-    @FXML private TableView<Aventurero> tblAventurero;
+    @FXML private TableView<Aventurero> tblAventureros;
     @FXML private TableColumn< Aventurero, String> colCodigo;
     @FXML private TableColumn<Aventurero, String> colNombre;
     @FXML private TableColumn<Aventurero, String> colTipo;
@@ -40,8 +42,6 @@ public class MainController {
 
     @FXML
     private void initialize(){
-
-
         colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
         colNombre.setCellValueFactory( c -> new  SimpleStringProperty(c.getValue().getNombre()));
         colTipo.setCellValueFactory( c -> new  SimpleStringProperty(c.getValue().getTipo()));
@@ -50,34 +50,56 @@ public class MainController {
         colMaestro.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getMaestro()));
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado()));
         colRecompensa.setCellValueFactory( c -> new SimpleObjectProperty<>(c.getValue().calcularRecompensaBase()));
-
+        cargarTabla();
 
 
     }
 
     @FXML
-    private void onEvaluar(){}
+    private void onEvaluar(){
+    }
     @FXML
     private void onRegistrar(){
         MainController principal = Navegador.navegar("registro-view.fxml", "Registrar aventurero");
     }
     @FXML
-    private void onEditar(){}
+    private void onEditar(){
+        MainController principal = Navegador.navegar("registro-view.fxml", "Registrar aventurero");
+    }
     @FXML
     private void onEliminar(){}
 
-
+    public void setRepositorio(AventureroRepository repo){
+        this.repo = repo;
+        cargarTabla();
+    }
 
 
     private void cargarTabla() {
+        if (repo == null){
+            return;
+        }
         try {
-            tblAventurero.setItems(FXCollections.observableArrayList());
+            tblAventureros.setItems(FXCollections.observableArrayList(repo.listarAventureros()));
+            mostrarTotalAventureros();
+            mostrarTotalRecompensa();
         } catch (PersistenciaException e) {
-            tblAventurero.getItems().clear();
-
+            tblAventureros.getItems().clear();
+            lblTotalAventureros.setText("0");
+            lblSumaRecompensas.setText("0");
+        //hay que ver donde mostramos este error en la vista pricipal
         }
     }
+    public void mostrarTotalAventureros(){
+        lblTotalAventureros.setText(String.valueOf(tblAventureros.getItems().size()));
+    }
 
+    public void mostrarTotalRecompensa(){
+        int suma = 0;
+        for (Aventurero aventurero: tblAventureros.getItems())
+            suma += aventurero.calcularRecompensaBase();
+        lblSumaRecompensas.setText(String.valueOf(suma));
+    };
 
     /** Convierte el texto ingresado en un nivel de misión entre 1 y 100. */
     private int leerNivelMision(String texto) throws ValidacionException {

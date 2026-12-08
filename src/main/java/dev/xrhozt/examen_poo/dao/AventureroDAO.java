@@ -12,4 +12,8 @@ public interface AventureroDAO {
 
     void actualizar(Aventurero aventurero) throws PersistenciaException;
 
+    Aventurero buscarPorNombre(String nombre) throws PersistenciaException;
+
+    Aventurero buscarPorCodigo(String codigo) throws PersistenciaException;
+
 }

@@ -21,6 +21,8 @@ public class DBMaestroDAO implements MaestroDAO {
 
     private static final String ORACLE_SELECT_POR_CODIGO = "SELECT codigo, nombre, rango, anios_servicio FROM " +
             "MAESTRO_GREMIO WHERE codigo = ? ";
+    private static final String ORACLE_SELECT_POR_NOMBRE = "SELECT codigo, nombre, rango, anios_servicio FROM " +
+            "MAESTRO_GREMIO WHERE nombre = ? ";
 
 
     @Override
@@ -80,4 +82,21 @@ public class DBMaestroDAO implements MaestroDAO {
            }
        return null;
            }
+
+    @Override
+    public MaestroGremio buscarPorNombre(String nombre) throws PersistenciaException {
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(ORACLE_SELECT_POR_NOMBRE)){
+            ps.setString(2, nombre);
+            try(ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return GeneralMapper.mapearMaestro(rs);
+                }
+            }}catch (SQLException e){
+            throw new PersistenciaException("No se puede buscar nombre " + nombre + ": " + e.getMessage(), e );
+        } catch ( ValidacionException e){
+            throw new PersistenciaException("Hay datos invalidos en la busqueda " + e.getMessage(), e);
+        }
+        return null;
+    }
 }

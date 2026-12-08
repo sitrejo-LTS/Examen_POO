@@ -67,5 +67,8 @@ public class AventureroRepository {
         checkMaestro(aventurero.getMaestro(), isNuevo);
         aventureroDAO.actualizar(aventurero);
     }
+    public void eliminar(){}
+
+    public void  obtenerNombreMaestro(String nombre){}
 
 }
