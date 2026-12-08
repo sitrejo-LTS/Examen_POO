@@ -7,6 +7,7 @@ import dev.xrhozt.examen_poo.model.ValidacionException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class AventureroRepository {
 
@@ -69,6 +70,25 @@ public class AventureroRepository {
     }
     public void eliminar(){}
 
-    public void  obtenerNombreMaestro(String nombre){}
+    public List<Aventurero> obtenerConsulta( List<Aventurero> completa,String consulta){
+        if (completa == null){
+            return new ArrayList<>();}
+        if (consulta == null || consulta.trim().isEmpty()){
+            return new ArrayList<>(completa);
+        }
+        String consultaFormateada = consulta.trim().toLowerCase();
+        List<Aventurero> cumplen = new ArrayList<>();
+        for (Aventurero revisado: completa) {
+            boolean esCodigoAventurero = revisado.getCodigo() != null && revisado.getCodigo().toLowerCase().contains(consultaFormateada);
+            boolean esNombreAventurero = revisado.getNombre() != null && revisado.getNombre().toLowerCase().contains(consultaFormateada);
+            boolean esNombreMaestro = revisado.getMaestro() != null && revisado.getMaestro().getNombre()
+                    != null && revisado.getMaestro().getNombre().contains(consultaFormateada);
+            if (esCodigoAventurero|| esNombreAventurero|| esNombreMaestro){
+                cumplen.add(revisado);
+            }
+        }
+        return cumplen;
+
+    }
 
 }

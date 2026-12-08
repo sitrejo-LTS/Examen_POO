@@ -74,7 +74,9 @@ public class MainController {
         cargarTabla();
     }
 
+    private void filtrar(String texto){
 
+    }
     private void cargarTabla() {
         if (repo == null){
             return;
