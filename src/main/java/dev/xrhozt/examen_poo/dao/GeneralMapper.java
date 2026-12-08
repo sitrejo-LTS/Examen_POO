@@ -7,11 +7,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 
-public class AventureroMapper {
+public class GeneralMapper {
     private static final MaestroDAO maestroMapper = new DBMaestroDAO();
-    private AventureroMapper() {};
+    private GeneralMapper() {};
 
-    public static Aventurero mapear(ResultSet rs) throws SQLException, ValidacionException {
+    public static Aventurero mapearAventurero(ResultSet rs) throws SQLException, ValidacionException {
         String tipo = rs.getString("nombre_tipo");
         String codigo = rs.getString("codigo");
         String nombre  = rs.getString("nombre");
@@ -41,7 +41,7 @@ public class AventureroMapper {
             return aventurero;
         }
 
-        static void asignarDatos(Aventurero aventurero, PreparedStatement ps) throws SQLException{
+        static void asignarDatosAventurero(Aventurero aventurero, PreparedStatement ps) throws SQLException{
 
             ps.setString(1, aventurero.getCodigo());
             ps.setString(2, aventurero.getNombre());
@@ -63,6 +63,27 @@ public class AventureroMapper {
                 ps.setInt(11, aDistancia.getAlcanceMetros());
 
             } else {throw new SQLException("Tipo de aventurero no valido" + aventurero.getTipo());}
+        }
+
+        public static MaestroGremio mapearMaestro(ResultSet rs) throws SQLException, ValidacionException{
+
+            String codigo  =  rs.getString("codigo");
+            String  nombre = rs.getString("nombre");
+            String  rango = rs.getString("rango");
+            int aniosServicio  =  rs.getInt("anios_servicio");
+
+            MaestroGremio maestroGremio = new MaestroGremio(codigo, nombre, rango, aniosServicio);
+
+            return maestroGremio;
+
+        }
+        static void asignarDatosMaestro(MaestroGremio maestroGremio, PreparedStatement ps) throws SQLException{
+
+            ps.setString(1, maestroGremio.getCodigo());
+            ps.setString(2, maestroGremio.getNombre());
+            ps.setString(3,maestroGremio.getRango());
+            ps.setInt(4, maestroGremio.getAniosServicio());
+
         }
     }
 

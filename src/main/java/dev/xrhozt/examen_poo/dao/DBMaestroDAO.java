@@ -30,11 +30,7 @@ public class DBMaestroDAO implements MaestroDAO {
              PreparedStatement ps = conexion.prepareStatement(SQL_SELECT_TODOS);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                maestros.add(new MaestroGremio(
-                        rs.getString("codigo"),
-                        rs.getString("nombre"),
-                        rs.getString("rango"),
-                        rs.getInt("anios_servicio")));
+                maestros.add( GeneralMapper.mapearMaestro(rs));
             }
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudo obtener los maestros: " + e.getMessage(), e);
@@ -48,10 +44,7 @@ public class DBMaestroDAO implements MaestroDAO {
     public void insertar(MaestroGremio maestro) throws PersistenciaException {
         try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement ps = conexion.prepareStatement(SQL_INSERT)) {
-            ps.setString(1, maestro.getCodigo());
-            ps.setString(2, maestro.getNombre());
-            ps.setString(3, maestro.getRango());
-            ps.setInt(4, maestro.getAniosServicio());
+            GeneralMapper.asignarDatosMaestro(maestro, ps);
             ps.executeUpdate();
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudo insertar el maestro: " + e.getMessage(), e);
@@ -78,16 +71,12 @@ public class DBMaestroDAO implements MaestroDAO {
            ps.setString(1, codigo);
            try(ResultSet rs = ps.executeQuery()) {
                if (rs.next()) {
-                   return new MaestroGremio(
-                           rs.getString("codigo"),
-                           rs.getString("nombre"),
-                           rs.getString("rango"),
-                           rs.getInt("anios_servicio"));
+                   return GeneralMapper.mapearMaestro(rs);
                }
            }}catch (SQLException e){
-               throw new PersistenciaException("No se puede buscar codigo " + codigo + ": " + e.getMessage() );
+               throw new PersistenciaException("No se puede buscar codigo " + codigo + ": " + e.getMessage(), e );
            } catch ( ValidacionException e){
-               throw new PersistenciaException("Hay datos invalidos en la busqueda" + e.getMessage(), e);
+               throw new PersistenciaException("Hay datos invalidos en la busqueda " + e.getMessage(), e);
            }
        return null;
            }

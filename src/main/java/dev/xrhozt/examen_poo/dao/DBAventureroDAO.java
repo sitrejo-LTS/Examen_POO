@@ -29,7 +29,7 @@ public class DBAventureroDAO implements AventureroDAO {
             PreparedStatement ps = con.prepareStatement(ORACLE_AVENTURERO_SELECT_TODOS)){
             ResultSet rs = ps.executeQuery();
             while (rs.next()){
-                todos.add(AventureroMapper.mapear(rs));
+                todos.add(GeneralMapper.mapearAventurero(rs));
             }
 
         }catch (SQLException | ValidacionException e){throw new PersistenciaException("Error en la obtencion de archivos " + e.getMessage(), e);}
@@ -40,7 +40,7 @@ public class DBAventureroDAO implements AventureroDAO {
     public void insertar(Aventurero aventurero) throws PersistenciaException {
         try(Connection con = ConexionBD.getConnection();
             PreparedStatement ps = con.prepareStatement(ORACLE_AVENTURERO_INSERT)){
-            AventureroMapper.asignarDatos(aventurero, ps);
+            GeneralMapper.asignarDatosAventurero(aventurero, ps);
             ps.executeUpdate();
         } catch (SQLException e){throw new PersistenciaException("No se pudo insertar aventurero "+ e.getMessage(), e);}
 
@@ -63,7 +63,7 @@ public class DBAventureroDAO implements AventureroDAO {
     public void actualizar(Aventurero aventurero) throws PersistenciaException {
         try(Connection con = ConexionBD.getConnection();
             PreparedStatement ps = con.prepareStatement(ORACLE_AVENTURERO_UPDATE)){
-            AventureroMapper.asignarDatos(aventurero, ps);
+            GeneralMapper.asignarDatosAventurero(aventurero, ps);
             ps.executeUpdate();
             if (ps.executeUpdate() == 0){throw  new PersistenciaException("No se puede actualizar el aventurero: no " +
                     "existe un aventurero con codigo " + aventurero.getCodigo() + ".");}

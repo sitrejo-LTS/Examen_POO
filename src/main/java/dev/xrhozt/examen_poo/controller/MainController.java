@@ -17,7 +17,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 public class MainController {
 
-    private final MaestroDAO dao = null;
+
     @FXML private Label mensajeLabel;
     @FXML private Label lblTotalAventureros;
     @FXML private Label lblSumaRecompensas;
