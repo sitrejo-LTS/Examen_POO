@@ -55,4 +55,7 @@ CREATE TABLE AVENTURERO (
     CONSTRAINT ck_aventurero_espec   CHECK (especializacion IN ('ARQUERO', 'MAGO')),
     CONSTRAINT ck_aventurero_alcance CHECK (alcance_metros BETWEEN 10 AND 200));
 
+INSERT INTO TIPO VALUES ('Cuerpo a Cuerpo', 1);
+INSERT INTO TIPO VALUES ('A Distancia', 2);
+
 COMMIT;
