@@ -7,7 +7,6 @@ import dev.xrhozt.examen_poo.model.ValidacionException;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class AventureroRepository {
 
@@ -70,7 +69,13 @@ public class AventureroRepository {
         checkMaestro(aventurero.getMaestro(), isNuevo);
         aventureroDAO.actualizar(aventurero);
     }
-    public void eliminar(){}
+    public void eliminarAventurero(String codigoAventurero) throws PersistenciaException{
+        if(codigoAventurero == null || codigoAventurero.trim().isEmpty()){
+            throw new PersistenciaException( "El Codigo de aventurero no puede estar vacio ni nulo");
+        }
+        aventureroDAO.eliminar(codigoAventurero.trim());
+        cargados.removeIf(aventurero -> aventurero.getCodigo().equals(codigoAventurero.trim()));
+    }
 
     public int obtenerTotalAventureros(){
         return cargados.size();

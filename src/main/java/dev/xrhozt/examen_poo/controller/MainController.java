@@ -10,11 +10,7 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 import java.util.List;
 
@@ -53,7 +49,7 @@ public class MainController {
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado()));
         colRecompensa.setCellValueFactory( c -> new SimpleObjectProperty<>(c.getValue().calcularRecompensaBase()));
 
-        //lisener para la buqueda activa
+        //lisener para la busqueda activa
         txtBuscar.textProperty().addListener((obs, anterior, nuevoTexto) -> filtrar(nuevoTexto));
 
 
@@ -71,7 +67,19 @@ public class MainController {
         MainController principal = Navegador.navegar("registro-view.fxml", "Registrar aventurero");
     }
     @FXML
-    private void onEliminar(){}
+    private void onEliminar(){
+        Aventurero seleccion = tblAventureros.getSelectionModel().getSelectedItem();
+        if(seleccion == null){
+            mostrarAlerta(Alert.AlertType.WARNING, "Seleccion requerida", "Ningun Aventurero Seleccionado" ,
+                    "Por favor, haga click en un aventurero de la tabla para eliminar");
+        }
+        try {
+            repo.eliminarAventurero(seleccion.getCodigo());
+            cargarTabla();
+        } catch (PersistenciaException e){
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al Eliminar", "No se pudo Eliminar Aventurero", e.getMessage());
+        }
+    }
 
     public void setRepositorio(AventureroRepository repo){
         this.repo = repo;
@@ -116,6 +124,13 @@ public class MainController {
         }
         return nivel;
     }
+    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String encabezado, String mensaje) {
+        Alert alerta = new Alert(tipo, mensaje, ButtonType.OK);
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(encabezado);
+        alerta.showAndWait();
+    }
+
 
 
 
