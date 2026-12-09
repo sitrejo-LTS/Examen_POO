@@ -44,12 +44,20 @@ public class DBMaestroDAO implements MaestroDAO {
 
     @Override
     public void insertar(MaestroGremio maestro) throws PersistenciaException {
-        try (Connection conexion = ConexionBD.getConnection();
-             PreparedStatement ps = conexion.prepareStatement(SQL_INSERT)) {
-            GeneralMapper.asignarDatosMaestro(maestro, ps);
-            ps.executeUpdate();
+        Connection conexion = null;
+        try {
+            conexion = ConexionBD.getConnection();
+            conexion.setAutoCommit(false);
+            try (PreparedStatement ps = conexion.prepareStatement(SQL_INSERT)) {
+                GeneralMapper.asignarDatosMaestro(maestro, ps);
+                ps.executeUpdate();}
+            conexion.commit();
+
         } catch (SQLException e) {
+            ConexionBD.revertir(conexion);
             throw new PersistenciaException("No se pudo insertar el maestro: " + e.getMessage(), e);
+        }finally {
+            ConexionBD.cerrar(conexion);
         }
     }
 

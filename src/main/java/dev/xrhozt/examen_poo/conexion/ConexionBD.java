@@ -6,9 +6,9 @@ import java.sql.SQLException;
 
 public class ConexionBD {
 
-    private static final String URL = "jdbc:oracle:thin:@//localhost:1521/FREE";
-    private static final String USUARIO = "GREMIO";
-    private static final String CLAVE = "GREMIO";
+    private static final String URL = "jdbc:oracle:thin:@//localhost:1521/XEPDB1 ";
+    private static final String USUARIO = "gremio";
+    private static final String CLAVE = "gremio";
 
     private ConexionBD() {
     }

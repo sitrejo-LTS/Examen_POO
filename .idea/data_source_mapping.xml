@@ -2,5 +2,6 @@
 <project version="4">
   <component name="DataSourcePerFileMappings">
     <file url="file://$PROJECT_DIR$/script/gremio.sql" value="e68783ae-001e-4086-a876-689e3416d266" />
+    <file url="file://$PROJECT_DIR$/script/usuario_gremio.sql" value="e68783ae-001e-4086-a876-689e3416d266" />
   </component>
 </project>
