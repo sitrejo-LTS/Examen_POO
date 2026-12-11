@@ -57,11 +57,9 @@ public class RegistroController {
         cmbEspecializacion.setItems(FXCollections.observableArrayList(GuerreroADistancia.ESPECIALIZACIONES));
         cmbRango.setItems(FXCollections.observableArrayList(MaestroGremio.RANGOS));
 
-        // RF6: solo quedan habilitados los datos propios del tipo elegido.
         cmbTipo.valueProperty().addListener((obs, anterior, tipo) -> habilitarDatosPropios(tipo));
         habilitarDatosPropios(null);
 
-        // RF1: elegir un maestro registrado o registrar uno nuevo en el mismo formulario.
         chkMaestroNuevo.selectedProperty().addListener((obs, anterior, nuevo) -> habilitarMaestroNuevo(nuevo));
         habilitarMaestroNuevo(false);
 
@@ -85,7 +83,6 @@ public class RegistroController {
         cmbEstado.setDisable(true);
     }
 
-    /** Abre el formulario con los datos cargados; */
     public void prepararEdicion(Aventurero aventurero) {
         original = aventurero;
         lblTitulo.setText("Editar aventurero");
@@ -119,7 +116,7 @@ public class RegistroController {
         gridMaestroNuevo.setDisable(!nuevo);
         cmbMaestro.setDisable(nuevo);
     }
-// se necesita repo para implementar esto
+
     @FXML
     private void onGuardar() {
         try {
@@ -143,11 +140,6 @@ public class RegistroController {
         volver();
     }
 
-    /**
-     Arma el objeto del modelo; las clases del modelo validan cada dato y lanzan una
-     ValidacionException que indica qué corregir. En edición se crea un objeto nuevo con el
-     mismo código, así un rechazo no altera al original de la tabla.
-     */
     private Aventurero construirAventurero() throws ValidacionException {
         String tipo = cmbTipo.getValue();
         if (tipo == null) {
@@ -179,7 +171,6 @@ public class RegistroController {
         return new MaestroGremio(txtCodigoMaestro.getText(), txtNombreMaestro.getText(), cmbRango.getValue(),
                 leerEntero("Años de servicio", txtAniosServicio.getText()));
     }
-
 
     private int leerEntero(String campo, String texto) throws ValidacionException {
         if (texto == null || texto.isBlank()) {

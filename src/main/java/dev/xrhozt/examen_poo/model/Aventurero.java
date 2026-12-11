@@ -4,8 +4,8 @@ import java.util.regex.Pattern;
 
 public abstract class Aventurero implements ParticipanteMision {
 
-    public static final int UMBRAL_AUMENTO = 3;
-    public static final int PORCENTAJE_AUMENTO = 10;
+    public static final int UMBRAL_DESCUENTO = 3;
+    public static final int PORCENTAJE_DESCUENTO = 10;
     public static final int CAPACIDAD_MAXIMA = 15;
     public static final String[] TIERS = {"C", "B", "A", "S", "SS"};
     public static final String ESTADO_REGISTRADO = "REGISTRADO";
@@ -14,7 +14,6 @@ public abstract class Aventurero implements ParticipanteMision {
     public static final String ESTADO_RETIRADO = "RETIRADO";
     public static final String[] ESTADOS = {ESTADO_REGISTRADO, ESTADO_DISPONIBLE, ESTADO_EN_MISION, ESTADO_RETIRADO};
     private static final Pattern PATRON_CODIGO =
- //saque de google como poener el patron de codigo :)
             Pattern.compile("^DMG-[A-Z]{4}-(00[1-9]|0[1-9]\\d|[1-9]\\d{2})$");
 
     private final String codigo;
@@ -52,11 +51,15 @@ public abstract class Aventurero implements ParticipanteMision {
 
     public abstract String getTipo();
 
-
     public double getRecompensaFinal() {
+        int cantidad = (maestro == null) ? 0 : maestro.getCantidadAventureros();
+        return getRecompensaFinal(cantidad);
+    }
+
+    public double getRecompensaFinal(int cantidadDelMaestro) {
         int base = calcularRecompensaBase();
-        if (maestro != null && maestro.getCantidadAventureros() >= UMBRAL_AUMENTO) {
-            return base * (100 + PORCENTAJE_AUMENTO) / 100.0;
+        if (cantidadDelMaestro >= UMBRAL_DESCUENTO) {
+            return base * (100 - PORCENTAJE_DESCUENTO) / 100.0;
         }
         return base;
     }

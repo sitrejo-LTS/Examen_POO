@@ -38,7 +38,6 @@ public class MaestroGremio {
         }
         return limpio;
     }
-//se usará luego en DAO, usa ñ = ni pls xd
 
     public String getCodigo() {
         return codigo;
