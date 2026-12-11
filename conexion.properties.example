@@ -1,0 +1,8 @@
+
+# Parámetros de conexión a Oracle. Pasos:
+#   1) Copie este archivo como "conexion.properties" (en la carpeta raíz del proyecto).
+#   2) Escriba en db.clave la MISMA clave que ingresó al ejecutar "crear_usuario.sql".
+#   3) borre el ".example"
+db.url=jdbc:oracle:thin:@//localhost:1521/XEPDB1
+db.usuario=GREMIO
+db.clave=GREMIO
