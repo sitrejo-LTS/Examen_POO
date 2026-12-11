@@ -1,0 +1,27 @@
+erDiagram
+    MAESTRO_GREMIO ||--o{ AVENTURERO : "tiene (cod_maestro)"
+    TIPO ||--o{ AVENTURERO : "clasifica (nombre_tipo)"
+
+    MAESTRO_GREMIO {
+        VARCHAR2_7 codigo PK "MST-999"
+        VARCHAR2_50 nombre
+        VARCHAR2_20 rango "VETERANO, ELITE, MAESTRO_SUPREMO"
+        NUMBER_3 anios_servicio "1 a 100"
+    }
+    TIPO {
+        VARCHAR2_20 nombre_tipo PK "Cuerpo a Cuerpo, A Distancia"
+        NUMBER_2 id_tipo
+    }
+    AVENTURERO {
+        VARCHAR2_12 codigo PK "DMG-AAAA-999"
+        VARCHAR2_50 nombre
+        VARCHAR2_2 tier "C, B, A, S, SS"
+        NUMBER_2 anios_experiencia "0 a 50"
+        NUMBER_3 nivel "1 a 100"
+        VARCHAR2_15 estado "REGISTRADO, DISPONIBLE, EN_MISION, RETIRADO"
+        VARCHAR2_20 nombre_tipo FK
+        VARCHAR2_7 cod_maestro FK
+        VARCHAR2_15 calidad_armadura "solo Cuerpo a Cuerpo"
+        VARCHAR2_10 especializacion "solo A Distancia"
+        NUMBER_3 alcance_metros "solo A Distancia, 10 a 200"
+    }

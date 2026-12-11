@@ -48,7 +48,6 @@
     -fx-text-fill: #f5d77a;
 }
 
-/* Controles */
 .text-field, .combo-box-base, .combo-box {
     -fx-background-color: #3a2d20;
     -fx-border-color: #5a4426;
@@ -150,4 +149,27 @@
 .table-cell {
     -fx-text-fill: #f2e6c8;
     -fx-alignment: CENTER-LEFT;
+}
+
+/* Formulario de registro */
+.titulo-form {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e0b552;
+}
+
+.seccion {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d4a64a;
+    -fx-padding: 6 0 0 0;
+}
+
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: #1f1812;
+}
+
+.check-box {
+    -fx-text-fill: #f2e6c8;
 }
