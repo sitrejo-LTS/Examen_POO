@@ -2,6 +2,7 @@ package dev.xrhozt.examen_poo.dao;
 
 import dev.xrhozt.examen_poo.conexion.ConexionBD;
 import dev.xrhozt.examen_poo.model.Aventurero;
+import dev.xrhozt.examen_poo.model.MaestroGremio;
 import dev.xrhozt.examen_poo.model.ValidacionException;
 
 import java.sql.Connection;
@@ -9,7 +10,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class DBAventureroDAO implements AventureroDAO {
     private static final String ORACLE_AVENTURERO_SELECT_TODOS =
@@ -29,13 +32,15 @@ private static final String ORACLE_AVENTURERO_SELECT_NOMBRE = " SELECT codigo, n
     @Override
     public List<Aventurero> obtenerTodos() throws PersistenciaException {
         ArrayList<Aventurero> todos = new ArrayList<>();
+        Map<String, MaestroGremio> maestros = new HashMap<>();
         try (Connection con = ConexionBD.getConnection();
             PreparedStatement ps = con.prepareStatement(ORACLE_AVENTURERO_SELECT_TODOS)){
             ResultSet rs = ps.executeQuery();
             while (rs.next()){
-                todos.add(GeneralMapper.mapearAventurero(rs));
+                Aventurero aventurero = GeneralMapper.mapearAventurero(rs, maestros);
+                aventurero.getMaestro().agregarAventurero(aventurero);
+                todos.add(aventurero);
             }
-
         }catch (SQLException | ValidacionException e){throw new PersistenciaException("Error en la obtencion de archivos " + e.getMessage(), e);}
         return todos;
     }
@@ -45,7 +50,9 @@ private static final String ORACLE_AVENTURERO_SELECT_NOMBRE = " SELECT codigo, n
         try(Connection con = ConexionBD.getConnection();
             PreparedStatement ps = con.prepareStatement(ORACLE_AVENTURERO_INSERT)){
             GeneralMapper.asignarDatosAventurero(aventurero, ps);
-            ps.executeUpdate();
+            if (ps.executeUpdate() == 0){
+                throw new PersistenciaException("No se inserto el aventurero " + aventurero.getCodigo() + ".");
+            }
         } catch (SQLException e){throw new PersistenciaException("No se pudo insertar aventurero "+ e.getMessage(), e);}
 
     }
@@ -67,18 +74,17 @@ private static final String ORACLE_AVENTURERO_SELECT_NOMBRE = " SELECT codigo, n
     public void actualizar(Aventurero aventurero) throws PersistenciaException {
         try(Connection con = ConexionBD.getConnection();
             PreparedStatement ps = con.prepareStatement(ORACLE_AVENTURERO_UPDATE)){
-            GeneralMapper.asignarDatosAventurero(aventurero, ps);
-            ps.executeUpdate();
+            GeneralMapper.asignarDatosActualizar(aventurero, ps);
             if (ps.executeUpdate() == 0){throw  new PersistenciaException("No se puede actualizar el aventurero: no " +
                     "existe un aventurero con codigo " + aventurero.getCodigo() + ".");}
         }catch (SQLException e){
-        throw new PersistenciaException("No se pudo actualizar la tabla" + e.getMessage(), e );}}
+            throw new PersistenciaException("No se pudo actualizar la tabla" + e.getMessage(), e );}}
 
     @Override
     public Aventurero buscarPorNombre(String nombre) throws PersistenciaException {
         try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement ps = conexion.prepareStatement(ORACLE_AVENTURERO_SELECT_NOMBRE)){
-            ps.setString(2, nombre);
+            ps.setString(1, nombre);
             try(ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return GeneralMapper.mapearAventurero(rs);
@@ -90,7 +96,6 @@ private static final String ORACLE_AVENTURERO_SELECT_NOMBRE = " SELECT codigo, n
         }
         return null;
     }
-
 
     @Override
     public Aventurero buscarPorCodigo(String codigo) throws PersistenciaException {
@@ -108,6 +113,4 @@ private static final String ORACLE_AVENTURERO_SELECT_NOMBRE = " SELECT codigo, n
         }
         return null;
     }
-
-
 }

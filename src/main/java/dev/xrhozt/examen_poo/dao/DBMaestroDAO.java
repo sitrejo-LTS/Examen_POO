@@ -47,7 +47,9 @@ public class DBMaestroDAO implements MaestroDAO {
         try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement ps = conexion.prepareStatement(SQL_INSERT)) {
             GeneralMapper.asignarDatosMaestro(maestro, ps);
-            ps.executeUpdate();
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("No se insertó el maestro " + maestro.getCodigo() + ".");
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudo insertar el maestro: " + e.getMessage(), e);
         }
@@ -87,7 +89,7 @@ public class DBMaestroDAO implements MaestroDAO {
     public MaestroGremio buscarPorNombre(String nombre) throws PersistenciaException {
         try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement ps = conexion.prepareStatement(ORACLE_SELECT_POR_NOMBRE)){
-            ps.setString(2, nombre);
+            ps.setString(1, nombre);
             try(ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return GeneralMapper.mapearMaestro(rs);
